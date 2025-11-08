@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Titration Lab Log</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-icons"></div>
+    <div class="bg-grid"></div>
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">⚗️</div>
+        <div class="titles">
+          <h1>Titration Lab Log</h1>
+          <p class="subtitle">Record. Analyze. Repeat.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="exportBtn" class="btn ghost" title="Export CSV">
+          Export CSV
+        </button>
+        <button id="exportJsonBtn" class="btn ghost" title="Export JSON">
+          Export JSON
+        </button>
+        <label class="file-input btn ghost">
+          <input id="importInput" type="file" accept=".csv" />
+          Import CSV
+        </label>
+        <label class="file-input btn ghost">
+          <input
+            id="importJsonInput"
+            type="file"
+            accept="application/json,.json"
+          />
+          Import JSON
+        </label>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card form-card">
+        <h2>Add Titration Run</h2>
+        <form id="titrationForm">
+          <div class="grid">
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" required />
+            </div>
+            <div class="field">
+              <label for="analtye">Analyte</label>
+              <input
+                id="analyte"
+                name="analyte"
+                type="text"
+                placeholder="e.g., HCl"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="titrant">Titrant</label>
+              <input
+                id="titrant"
+                name="titrant"
+                type="text"
+                placeholder="e.g., NaOH"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="molarity">Titrant Molarity (M)</label>
+              <input
+                id="molarity"
+                name="molarity"
+                type="number"
+                step="any"
+                min="0"
+                placeholder="0.1000"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="volume">Titrant Volume at Endpoint (mL)</label>
+              <input
+                id="volume"
+                name="volume"
+                type="number"
+                step="any"
+                min="0"
+                placeholder="23.45"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="sampleVolume">Sample Volume (mL)</label>
+              <input
+                id="sampleVolume"
+                name="sampleVolume"
+                type="number"
+                step="any"
+                min="0"
+                placeholder="10.00"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="stoich">Stoichiometry (n titrant : m analyte)</label>
+              <div class="stoich">
+                <input
+                  id="n"
+                  name="n"
+                  type="number"
+                  step="1"
+                  min="1"
+                  value="1"
+                />
+                <span>:</span>
+                <input
+                  id="m"
+                  name="m"
+                  type="number"
+                  step="1"
+                  min="1"
+                  value="1"
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label for="notes">Notes</label>
+              <input
+                id="notes"
+                name="notes"
+                type="text"
+                placeholder="endpoint color, indicator, temp..."
+              />
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" type="submit">Add Run</button>
+            <button class="btn" type="button" id="clearAllBtn">
+              Clear All
+            </button>
+          </div>
+        </form>
+        <p class="helper">
+          Concentration of analyte is computed as: c_A = (n/m) * (c_T * V_T /
+          V_A)
+        </p>
+      </section>
+
+      <section class="card table-card">
+        <div class="table-header">
+          <h2>Logged Runs</h2>
+          <div class="filters">
+            <input
+              id="search"
+              type="search"
+              placeholder="Search analyte/titrant/notes"
+            />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="runsTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Analyte</th>
+                <th>Titrant</th>
+                <th>M (titrant)</th>
+                <th>V_t (mL)</th>
+                <th>V_a (mL)</th>
+                <th>n:m</th>
+                <th>c_A (M)</th>
+                <th>Notes</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="runsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-team">
+        <div class="team-name">REVENANT</div>
+        <div class="team-members">
+          JASHAN - 25BBE10122<br />
+          VIKANSHI - 25BBE10135<br />
+          SOMYA - 25BBE10130<br />
+          VISHAL - 25BBE10134
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
